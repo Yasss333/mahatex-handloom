@@ -12,7 +12,7 @@ export const ministers = [
   { name: 'Shri. Devendra Fadnavis', role: 'Hon’ble Chief Minister of Maharashtra', initials: 'DF', tone: 'red', image: 'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2023/06/2023062626.jpg' },
   { name: 'Shri. Eknath Shinde', role: 'Hon’ble Deputy Chief Minister', initials: 'ES', tone: 'green', image: 'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2023/06/2023062631.jpg' },
   { name: 'Smt. Sunetra Ajit Pawar', role: 'Hon’ble Deputy Chief Minister', initials: 'SP', tone: 'gold', image: 'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2026/02/20260205628190091.jpg' },
-  { name: 'Shri. Sanjay Savkare', role: 'Hon’ble Minister (Textiles)', initials: 'SS', tone: 'indigo', image: 'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2024/12/202412311342146413.jpg' },
+  { name: 'Shri. Sanjay Savkare', role: 'Hon’ble Minister (Textiles)', initials: 'SS', tone: 'indigo', image: '/assets/events/Shri.SanjaySavkare.jpg' },
   { name: 'Smt. Shaila A., I.A.S', role: 'Secretary (Textiles)', initials: 'SA', tone: 'sand', image: 'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2026/07/20260730767750968.jpg' },
 ];
 
@@ -31,7 +31,10 @@ export const artisanStories = [
 
 export const districts = ['All districts', 'Nashik', 'Solapur', 'Dhule', 'Aurangabad', 'Nagpur', 'Gadchiroli', 'Pune', 'Mumbai'];
 
-export const albums = [
+export const albums: { id: string; title: string; location: string; count: number; tone: string; image?: string }[] = [
+  { id: 'edp-kolhapur-2026', title: 'Kolhapur EDP Invitation', location: 'Kolhapur · 30 November–5 December 2026', count: 1, tone: 'red', image: '/assets/events/EDPKolhapur30.11.2026.jpg' },
+  { id: 'edp-pen-2026', title: 'Pen Workshop Invitation', location: 'Pen · 28 November 2026', count: 1, tone: 'gold', image: '/assets/events/EDPPen28.11.26.jpg' },
+  { id: 'edp-pune-2026', title: 'Pune EDP Invitation', location: 'Pune · 30 November–5 December 2026', count: 1, tone: 'red', image: '/assets/events/EDPPune30.11.2026.jpg' },
   { id: 'handloom-house', title: 'Handloom House Inauguration', location: 'Mumbai · 2024', count: 28, tone: 'red' },
   { id: 'weaver-felicitation', title: 'Weaver Felicitation', location: 'Yeola · 2024', count: 42, tone: 'green' },
   { id: 'showroom-launch', title: 'Showroom Launch', location: 'Nagpur · 2023', count: 19, tone: 'indigo' },
