@@ -67,7 +67,7 @@ export const pillars = [
 export const translations = {
   en: { code: 'EN', search: 'Search sarees, weavers…', shop: 'Shop handloom', support: 'For weavers', leadership: 'Our leadership', albums: 'Inauguration album', store: 'Top picks from the store', pillars: 'What we do' },
   hi: { code: 'HI', search: 'साड़ियाँ, बुनकर खोजें…', shop: 'हथकरघा खरीदें', support: 'बुनकरों के लिए', leadership: 'हमारा नेतृत्व', albums: 'उद्घाटन एल्बम', store: 'स्टोर की पसंद', pillars: 'हम क्या करते हैं' },
-  mr: { code: 'MR', search: 'साड्या, विणकर शोधा…', shop: 'हातमाग खरेदी करा', support: 'विणकरांसाठी', leadership: 'आमचे नेतृत्व', albums: 'उद्घाटन अल्बम', store: 'स्टोअरमधील निवडक', pillars: 'आमचे कार्य' },
+  mr: { code: 'मर', search: 'साड्या, विणकर शोधा…', shop: 'हातमाग खरेदी करा', support: 'विणकरांसाठी', leadership: 'आमचे नेतृत्व', albums: 'उद्घाटन अल्बम', store: 'स्टोअरमधील निवडक', pillars: 'आमचे कार्य' },
 };
 
 export type Language = keyof typeof translations;

@@ -82,3 +82,8 @@ button { cursor: pointer; }
 .group:hover .product-photo img { transform: scale(1.025); }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #b3111b; outline-offset: 4px; }
 button:disabled { cursor: not-allowed; }
+
+html[lang="mr"] body, html[lang="mr"] .font-display { font-family: 'Noto Sans Devanagari', sans-serif; }
+html[lang="mr"] .font-display { line-height: 1.4; letter-spacing: normal; }
+html[lang="mr"] .text-gradient { font-style: normal; }
+html[lang="mr"] [class*="tracking-"] { letter-spacing: normal; }
