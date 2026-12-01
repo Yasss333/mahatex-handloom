@@ -17,7 +17,7 @@ test('every landing-page content item has an explicit Marathi translation', () =
 });
 test('visible static landing-page copy cannot bypass the translation dictionary', () => {
   const source = ts.createSourceFile('App.tsx',fs.readFileSync('src/App.tsx','utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-  const components = new Set(['Header','Footer','FooterColumn','Whatsapp','ProductCard','Home','Stat','HeroMarquee','TextileArt','AlbumArt','SectionHeading','EmptyState','SearchModal','CartDrawer']);
+  const components = new Set(['Header','Footer','FooterColumn','Whatsapp','ProductCard','Home','Stat','HeroSlideshow','TextileArt','AlbumArt','SectionHeading','EmptyState','SearchModal','CartDrawer']);
   const invariant = new Set(['MAHATEX','⌘K','ESC','+91 22 2284 5161','info@mahatexhandloom.com']);
   for(const fn of source.statements) if(ts.isFunctionDeclaration(fn)&&components.has(fn.name?.text)) {
     const check = node => {
