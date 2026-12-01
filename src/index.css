@@ -76,3 +76,9 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.product-photo { position: relative; overflow: hidden; background: #f3f0ec; isolation: isolate; }
+.product-photo img { position: absolute; inset: 0; padding: 0.5rem; transition: transform .35s ease; }
+.group:hover .product-photo img { transform: scale(1.025); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #b3111b; outline-offset: 4px; }
+button:disabled { cursor: not-allowed; }

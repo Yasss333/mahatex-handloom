@@ -1,4 +1,4 @@
-export type ProductCategory = 'Paithani' | 'Karvat Kathi' | 'Ghongadi' | 'Himroo' | 'Tussar Silk' | 'Cotton';
+export type ProductCategory = 'Paithani' | 'Karvat Kathi' | 'Ghongadi' | 'Himroo' | 'Tussar Silk' | 'Cotton' | 'Silk Sarees' | 'Patola';
 
 export type Product = {
   id: string;
@@ -6,90 +6,35 @@ export type Product = {
   category: ProductCategory;
   fabric: 'Silk' | 'Cotton' | 'Wool';
   region: string;
-  district: string;
   price: number;
-  mrp: number;
-  rating: number;
-  reviews: number;
-  badge?: 'Bestseller' | 'New' | 'Limited';
   stock: boolean;
   tone: string;
   accent: string;
   imageLabel: string;
   image?: string;
+  sku: string;
+  colour: string;
   description: string;
   specs: { label: string; value: string }[];
 };
 
-type ProductSeed = Omit<Product, 'id' | 'price' | 'mrp' | 'rating' | 'reviews' | 'tone' | 'accent' | 'imageLabel' | 'image' | 'district' | 'specs'> & {
-  basePrice: number;
-  shade: string;
-};
-
-const seeds: ProductSeed[] = [
-  { name: 'Peacock Zari Paithani Silk Saree', category: 'Paithani', fabric: 'Silk', region: 'Yeola', basePrice: 18990, badge: 'Bestseller', stock: true, description: 'A luminous handwoven Paithani with the signature peacock pallu and delicate zari work.', shade: 'peacock' },
-  { name: 'Karvat Kathi Heritage Cotton Saree', category: 'Karvat Kathi', fabric: 'Cotton', region: 'Solapur', basePrice: 5490, badge: 'New', stock: true, description: 'A crisp everyday drape with bold border geometry inspired by the Deccan.', shade: 'turmeric' },
-  { name: 'Ghongadi Natural Wool Throw', category: 'Ghongadi', fabric: 'Wool', region: 'Dhule', basePrice: 3490, badge: 'Bestseller', stock: true, description: 'Warm, durable and deeply rooted in pastoral Maharashtra, woven in undyed wool.', shade: 'earth' },
-  { name: 'Himroo Moonlight Shawl', category: 'Himroo', fabric: 'Silk', region: 'Aurangabad', basePrice: 7990, badge: 'Limited', stock: true, description: 'A soft Himroo shawl with a quiet sheen and a pattern drawn from palace archives.', shade: 'indigo' },
-  { name: 'Indrayani Tussar Silk Saree', category: 'Tussar Silk', fabric: 'Silk', region: 'Nagpur', basePrice: 12490, badge: 'New', stock: true, description: 'Natural tussar texture meets a modern indigo border in this graceful occasion saree.', shade: 'indigo' },
-  { name: 'Warli Bloom Handspun Cotton Dress', category: 'Cotton', fabric: 'Cotton', region: 'Gadchiroli', basePrice: 2890, badge: 'New', stock: true, description: 'Breathable handspun cotton with a subtle folk-inspired print for easy days.', shade: 'forest' },
-  { name: 'Ajanta Lotus Paithani Dupatta', category: 'Paithani', fabric: 'Silk', region: 'Yeola', basePrice: 6990, stock: true, description: 'An heirloom-ready silk dupatta finished with a lotus-inspired zari edge.', shade: 'lotus' },
-  { name: 'Deccan Lines Karvat Kathi Stole', category: 'Karvat Kathi', fabric: 'Cotton', region: 'Solapur', basePrice: 2190, stock: true, description: 'Lightweight cotton stole with hand-finished edges and an architectural stripe.', shade: 'turmeric' },
-  { name: 'Sahyadri Mist Tussar Shawl', category: 'Tussar Silk', fabric: 'Silk', region: 'Nagpur', basePrice: 6290, stock: false, description: 'A softly textured tussar layer inspired by mist over the Sahyadri ranges.', shade: 'forest' },
-  { name: 'Ghongadi Earthbound Floor Rug', category: 'Ghongadi', fabric: 'Wool', region: 'Dhule', basePrice: 4990, stock: true, description: 'A considered accent for contemporary homes, made with sturdy natural wool.', shade: 'earth' },
+// Names, photography and reference prices: https://mahatexhandloom.com/
+// Availability and colour labels are presentation data for this demo.
+export const products: Product[] = [
+  {"id": "mt01-000-88", "sku": "MT01-000-88", "name": "Pure Silk Saree · Magenta", "category": "Silk Sarees", "fabric": "Silk", "region": "MAHATEX collection", "price": 2275, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Silk Sarees", "image": "/assets/products/MT01-000-88.webp", "colour": "Magenta & gold", "description": "A considered magenta & gold palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-88"}, {"label": "Collection", "value": "Silk Sarees"}, {"label": "Colour", "value": "Magenta & gold"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-87", "sku": "MT01-000-87", "name": "Pure Silk Saree · Teal", "category": "Silk Sarees", "fabric": "Silk", "region": "MAHATEX collection", "price": 2275, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Silk Sarees", "image": "/assets/products/MT01-000-87.webp", "colour": "Teal & gold", "description": "A considered teal & gold palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-87"}, {"label": "Collection", "value": "Silk Sarees"}, {"label": "Colour", "value": "Teal & gold"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-86", "sku": "MT01-000-86", "name": "Pure Silk Saree · Peach", "category": "Silk Sarees", "fabric": "Silk", "region": "MAHATEX collection", "price": 2275, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Silk Sarees", "image": "/assets/products/MT01-000-86.webp", "colour": "Peach & gold", "description": "A considered peach & gold palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-86"}, {"label": "Collection", "value": "Silk Sarees"}, {"label": "Colour", "value": "Peach & gold"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-85", "sku": "MT01-000-85", "name": "Pure Silk Saree · Rose", "category": "Silk Sarees", "fabric": "Silk", "region": "MAHATEX collection", "price": 2275, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Silk Sarees", "image": "/assets/products/MT01-000-85.webp", "colour": "Rose & gold", "description": "A considered rose & gold palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-85"}, {"label": "Collection", "value": "Silk Sarees"}, {"label": "Colour", "value": "Rose & gold"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-84", "sku": "MT01-000-84", "name": "Pure Silk Saree · Champagne", "category": "Silk Sarees", "fabric": "Silk", "region": "MAHATEX collection", "price": 2275, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Silk Sarees", "image": "/assets/products/MT01-000-84.webp", "colour": "Champagne & gold", "description": "A considered champagne & gold palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-84"}, {"label": "Collection", "value": "Silk Sarees"}, {"label": "Colour", "value": "Champagne & gold"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-83", "sku": "MT01-000-83", "name": "Pure Silk Saree · Marigold", "category": "Silk Sarees", "fabric": "Silk", "region": "MAHATEX collection", "price": 2275, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Silk Sarees", "image": "/assets/products/MT01-000-83.webp", "colour": "Marigold & gold", "description": "A considered marigold & gold palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-83"}, {"label": "Collection", "value": "Silk Sarees"}, {"label": "Colour", "value": "Marigold & gold"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-82", "sku": "MT01-000-82", "name": "Banarasi Soft Silk Paithani Patola Saree · Leaf", "category": "Patola", "fabric": "Silk", "region": "MAHATEX collection", "price": 3315, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Patola", "image": "/assets/products/MT01-000-82.webp", "colour": "Leaf green & red", "description": "A considered leaf green & red palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-82"}, {"label": "Collection", "value": "Patola"}, {"label": "Colour", "value": "Leaf green & red"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-79", "sku": "MT01-000-79", "name": "Banarasi Soft Silk Paithani Patola Saree · Lime", "category": "Patola", "fabric": "Silk", "region": "MAHATEX collection", "price": 3315, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Patola", "image": "/assets/products/MT01-000-79.webp", "colour": "Lime & rose", "description": "A considered lime & rose palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-79"}, {"label": "Collection", "value": "Patola"}, {"label": "Colour", "value": "Lime & rose"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-76", "sku": "MT01-000-76", "name": "Banarasi Soft Silk Paithani Patola Saree · Olive", "category": "Patola", "fabric": "Silk", "region": "MAHATEX collection", "price": 3315, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Patola", "image": "/assets/products/MT01-000-76.webp", "colour": "Olive & red", "description": "A considered olive & red palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-76"}, {"label": "Collection", "value": "Patola"}, {"label": "Colour", "value": "Olive & red"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-62", "sku": "MT01-000-62", "name": "Paithani Saree · Monochrome", "category": "Paithani", "fabric": "Silk", "region": "MAHATEX collection", "price": 2080, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Paithani", "image": "/assets/products/MT01-000-62.webp", "colour": "Black & silver", "description": "A considered black & silver palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-62"}, {"label": "Collection", "value": "Paithani"}, {"label": "Colour", "value": "Black & silver"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-54", "sku": "MT01-000-54", "name": "Paithani Saree · Blush", "category": "Paithani", "fabric": "Silk", "region": "MAHATEX collection", "price": 2470, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Paithani", "image": "/assets/products/MT01-000-54.webp", "colour": "Blush & charcoal", "description": "A considered blush & charcoal palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-54"}, {"label": "Collection", "value": "Paithani"}, {"label": "Colour", "value": "Blush & charcoal"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-05", "sku": "MT01-000-05", "name": "Paithani Saree · Peacock", "category": "Paithani", "fabric": "Silk", "region": "MAHATEX collection", "price": 19500, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Paithani", "image": "/assets/products/MT01-000-05.webp", "colour": "Ivory & pink", "description": "A considered ivory & pink palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-05"}, {"label": "Collection", "value": "Paithani"}, {"label": "Colour", "value": "Ivory & pink"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-04", "sku": "MT01-000-04", "name": "Paithani Saree · Silver", "category": "Paithani", "fabric": "Silk", "region": "MAHATEX collection", "price": 5200, "stock": false, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Paithani", "image": "/assets/products/MT01-000-04.webp", "colour": "Silver & purple", "description": "A considered silver & purple palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-04"}, {"label": "Collection", "value": "Paithani"}, {"label": "Colour", "value": "Silver & purple"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]},
+  {"id": "mt01-000-03", "sku": "MT01-000-03", "name": "Paithani Saree · Fuchsia", "category": "Paithani", "fabric": "Silk", "region": "MAHATEX collection", "price": 22100, "stock": true, "tone": "#b3111b", "accent": "#e9b33f", "imageLabel": "Paithani", "image": "/assets/products/MT01-000-03.webp", "colour": "Fuchsia & gold", "description": "A considered fuchsia & gold palette with expressive woven detailing. Explore the full photograph to appreciate the border, pattern and finish. Presented as part of the MAHATEX demonstration collection.", "specs": [{"label": "Product code", "value": "MT01-000-03"}, {"label": "Collection", "value": "Paithani"}, {"label": "Colour", "value": "Fuchsia & gold"}, {"label": "Care", "value": "Professional dry cleaning recommended"}, {"label": "Availability", "value": "Sample catalog · demonstration only"}]}
 ];
-
-const productImages = [
-  'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2024/12/202412312009805517.jpg',
-  'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2024/12/20241231758212495.jpg',
-  'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2024/12/20241231114366130.jpg',
-  'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/bfi_thumb/20250811452800734-scaled-ra3nsc15hx8y6sed4uge0zb2z9fi5osiaqoha1n738.jpg',
-];
-
-const districtByRegion: Record<string, string> = {
-  Yeola: 'Nashik', Solapur: 'Solapur', Dhule: 'Dhule', Aurangabad: 'Aurangabad', Nagpur: 'Nagpur', Gadchiroli: 'Gadchiroli', Pune: 'Pune', Mumbai: 'Mumbai',
-};
-
-const palettes: Record<string, [string, string]> = {
-  peacock: ['#0f7776', '#e3ae38'],
-  turmeric: ['#d88a2a', '#f3d98b'],
-  earth: ['#6c5141', '#d0b197'],
-  indigo: ['#334f8d', '#a7c2e9'],
-  forest: ['#2b705c', '#d0e1bd'],
-  lotus: ['#a64c5b', '#f0b6ac'],
-};
-
-export const products: Product[] = Array.from({ length: 30 }, (_, index) => {
-  const seed = seeds[index % seeds.length];
-  const variation = Math.floor(index / seeds.length);
-  const [tone, accent] = palettes[seed.shade];
-  const price = seed.basePrice + variation * 740 + (index % 3) * 180;
-  return {
-    id: `${seed.category.toLowerCase().replace(/ /g, '-')}-${index + 1}`,
-    name: variation === 0 ? seed.name : `${seed.name} · ${['Sahyadri Edit', 'Monsoon Edit', 'Heritage Edit'][variation - 1] || 'Signature Edit'}`,
-    category: seed.category,
-    fabric: seed.fabric,
-    region: seed.region,
-    district: districtByRegion[seed.region] ?? seed.region,
-    price,
-    mrp: Math.round(price * 1.18),
-    rating: Number((4.4 + ((index * 7) % 6) / 10).toFixed(1)),
-    reviews: 18 + index * 7,
-    badge: seed.badge,
-    stock: seed.stock || index % 4 !== 0,
-    tone,
-    accent,
-    imageLabel: seed.category,
-    image: productImages[index % productImages.length],
-    description: seed.description,
-    specs: [
-      { label: 'Craft', value: seed.category },
-      { label: 'Fabric', value: seed.fabric },
-      { label: 'Origin', value: seed.region },
-      { label: 'Weave', value: 'Handwoven · Handloom Mark' },
-      { label: 'Care', value: seed.fabric === 'Wool' ? 'Dry clean only' : 'Gentle hand wash' },
-    ],
-  };
-});
 
 export const getProduct = (id: string) => products.find((product) => product.id === id) ?? products[0];
