@@ -31,16 +31,29 @@ export const artisanStories = [
 
 export const districts = ['All districts', 'Nashik', 'Solapur', 'Dhule', 'Aurangabad', 'Nagpur', 'Gadchiroli', 'Pune', 'Mumbai'];
 
-export const albums: { id: string; title: string; location: string; count: number; tone: string; image?: string }[] = [
-  { id: 'edp-kolhapur-2026', title: 'Kolhapur EDP Invitation', location: 'Kolhapur · 30 November–5 December 2026', count: 1, tone: 'red', image: '/assets/events/EDPKolhapur30.11.2026.jpg' },
-  { id: 'edp-pen-2026', title: 'Pen Workshop Invitation', location: 'Pen · 28 November 2026', count: 1, tone: 'gold', image: '/assets/events/EDPPen28.11.26.jpg' },
-  { id: 'edp-pune-2026', title: 'Pune EDP Invitation', location: 'Pune · 30 November–5 December 2026', count: 1, tone: 'red', image: '/assets/events/EDPPune30.11.2026.jpg' },
-  { id: 'handloom-house', title: 'Handloom House Inauguration', location: 'Mumbai · 2024', count: 28, tone: 'red' },
-  { id: 'weaver-felicitation', title: 'Weaver Felicitation', location: 'Yeola · 2024', count: 42, tone: 'green' },
-  { id: 'showroom-launch', title: 'Showroom Launch', location: 'Nagpur · 2023', count: 19, tone: 'indigo' },
-  { id: 'paithani-expo', title: 'Paithani Expo', location: 'Pune · 2023', count: 36, tone: 'gold' },
-  { id: 'team-meet', title: 'Staff & Team Meet', location: 'Aurangabad · 2023', count: 24, tone: 'sand' },
-  { id: 'ministers-visit', title: "Minister's Visit", location: 'Mumbai · 2022', count: 18, tone: 'red' },
+export type Album = {
+  id: string;
+  title: string;
+  location: string;
+  count: number;
+  tone: string;
+  kind: 'photos' | 'invitation';
+  image: string;
+  photos: { src: string; alt: string }[];
+  source: string;
+};
+
+// MAHATEX archive photographs are illustrative references for these themed demo albums.
+export const albums: Album[] = [
+  {"id": "handloom-house", "title": "Handloom House Inauguration", "location": "MAHATEX archive · reference photographs", "count": 3, "tone": "red", "kind": "photos", "image": "/assets/albums/showroom-ribbon.webp", "photos": [{"src": "/assets/albums/showroom-ribbon.webp", "alt": "Ribbon cutting at a MAHATEX showroom opening"}, {"src": "/assets/albums/showroom-entrance.webp", "alt": "Decorated entrance to the MAHATEX showroom"}, {"src": "/assets/albums/showroom-team.webp", "alt": "MAHATEX team gathered at the showroom opening"}], "source": "https://mahatexhandloom.com/"},
+  {"id": "weaver-felicitation", "title": "Weaver Felicitation", "location": "MAHATEX archive · reference photographs", "count": 3, "tone": "green", "kind": "photos", "image": "/assets/albums/felicitation-shawl.webp", "photos": [{"src": "/assets/albums/felicitation-shawl.webp", "alt": "Shawl presentation at a MAHATEX exhibition felicitation"}, {"src": "/assets/albums/felicitation.webp", "alt": "A guest honoured at the MAHATEX exhibition"}, {"src": "/assets/albums/exhibition-team.webp", "alt": "MAHATEX exhibition participants and organisers"}], "source": "https://mahatexhandloom.com/"},
+  {"id": "showroom-launch", "title": "Showroom Launch", "location": "MAHATEX archive · reference photographs", "count": 3, "tone": "indigo", "kind": "photos", "image": "/assets/albums/showroom-entrance.webp", "photos": [{"src": "/assets/albums/showroom-entrance.webp", "alt": "MAHATEX showroom decorated for its opening"}, {"src": "/assets/albums/showroom-ribbon.webp", "alt": "MAHATEX showroom ribbon-cutting ceremony"}, {"src": "/assets/albums/showroom-textiles.webp", "alt": "Visitors viewing sarees inside the MAHATEX showroom"}], "source": "https://mahatexhandloom.com/"},
+  {"id": "paithani-expo", "title": "Paithani Expo", "location": "MAHATEX archive · reference photographs", "count": 3, "tone": "gold", "kind": "photos", "image": "/assets/albums/textile-exhibition.webp", "photos": [{"src": "/assets/albums/textile-exhibition.webp", "alt": "Sarees on display at a MAHATEX textile exhibition"}, {"src": "/assets/albums/handloom-exhibition.webp", "alt": "Visitors at the MAHATEX handloom exhibition stall"}, {"src": "/assets/albums/showroom-textiles.webp", "alt": "A saree being displayed to MAHATEX showroom visitors"}], "source": "https://mahatexhandloom.com/"},
+  {"id": "team-meet", "title": "Staff & Team Meet", "location": "MAHATEX archive · reference photographs", "count": 2, "tone": "sand", "kind": "photos", "image": "/assets/albums/showroom-team.webp", "photos": [{"src": "/assets/albums/showroom-team.webp", "alt": "MAHATEX staff and guests gathered for a group photograph"}, {"src": "/assets/albums/handloom-day-team.webp", "alt": "MAHATEX team and guests at a handloom day event"}], "source": "https://mahatexhandloom.com/"},
+  {"id": "ministers-visit", "title": "Minister's Visit", "location": "MAHATEX archive · reference photographs", "count": 2, "tone": "red", "kind": "photos", "image": "/assets/albums/showroom-textiles.webp", "photos": [{"src": "/assets/albums/showroom-textiles.webp", "alt": "An official viewing textiles during a MAHATEX showroom visit"}, {"src": "/assets/albums/showroom-ribbon.webp", "alt": "Guests and officials at a MAHATEX showroom opening"}], "source": "https://mahatexhandloom.com/"},
+  {"id": "edp-kolhapur-2026", "title": "Kolhapur EDP Invitation", "location": "Kolhapur · 30 November–5 December 2026", "count": 1, "tone": "red", "kind": "invitation", "image": "/assets/events/EDPKolhapur30.11.2026.jpg", "photos": [{"src": "/assets/events/EDPKolhapur30.11.2026.jpg", "alt": "Kolhapur EDP Invitation"}], "source": "https://mahatexhandloom.com/"},
+  {"id": "edp-pen-2026", "title": "Pen Workshop Invitation", "location": "Pen · 28 November 2026", "count": 1, "tone": "red", "kind": "invitation", "image": "/assets/events/EDPPen28.11.26.jpg", "photos": [{"src": "/assets/events/EDPPen28.11.26.jpg", "alt": "Pen Workshop Invitation"}], "source": "https://mahatexhandloom.com/"},
+  {"id": "edp-pune-2026", "title": "Pune EDP Invitation", "location": "Pune · 30 November–5 December 2026", "count": 1, "tone": "red", "kind": "invitation", "image": "/assets/events/EDPPune30.11.2026.jpg", "photos": [{"src": "/assets/events/EDPPune30.11.2026.jpg", "alt": "Pune EDP Invitation"}], "source": "https://mahatexhandloom.com/"}
 ];
 
 export const pillars = [
