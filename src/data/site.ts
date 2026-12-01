@@ -8,12 +8,14 @@ export const navigation = [
   { label: 'Albums', href: '/albums' },
 ];
 
+// Portraits, labels and order follow the supplied leadership reference.
 export const ministers = [
-  { name: 'Shri. Devendra Fadnavis', role: 'Hon’ble Chief Minister of Maharashtra', initials: 'DF', tone: 'red', image: 'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2023/06/2023062626.jpg' },
-  { name: 'Shri. Eknath Shinde', role: 'Hon’ble Deputy Chief Minister', initials: 'ES', tone: 'green', image: 'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2023/06/2023062631.jpg' },
-  { name: 'Smt. Sunetra Ajit Pawar', role: 'Hon’ble Deputy Chief Minister', initials: 'SP', tone: 'gold', image: 'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2026/02/20260205628190091.jpg' },
-  { name: 'Shri. Sanjay Savkare', role: 'Hon’ble Minister (Textiles)', initials: 'SS', tone: 'indigo', image: '/assets/events/Shri.SanjaySavkare.jpg' },
-  { name: 'Smt. Shaila A., I.A.S', role: 'Secretary (Textiles)', initials: 'SA', tone: 'sand', image: 'https://cdnbbsr.s3waas.gov.in/s33937230de3c8041e4da6ac3246a888e8/uploads/2026/07/20260730767750968.jpg' },
+  {"name": "Shri. Devendra Fadnavis", "role": "Hon’ble Chief Minister", "image": "/assets/leadership/devendra-fadnavis.webp"},
+  {"name": "Shri. Eknath Shinde", "role": "Hon’ble Deputy Chief Minister", "image": "/assets/leadership/eknath-shinde.webp"},
+  {"name": "Smt. Sunetra Pawar", "role": "Hon’ble (DCM)", "image": "/assets/leadership/sunetra-pawar.jpeg"},
+  {"name": "Shri. Sanjay Savkare", "role": "Hon’ble Minister (Textile)", "image": "/assets/leadership/sanjay-savkare.jpg"},
+  {"name": "Shri. Atul Patne, I.A.S.", "role": "Principal Secretary\nSecretary (Textile)", "image": "/assets/leadership/atul-patne.jpg"},
+  {"name": "Shri. Deepak Khandekar", "role": "Administrator/ Managing Director", "image": "/assets/leadership/deepak-khandekar.jpeg"}
 ];
 
 export const textileImages = [
