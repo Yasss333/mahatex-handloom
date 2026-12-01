@@ -23,6 +23,12 @@ test('visible static landing-page copy cannot bypass the translation dictionary'
     const check = node => {
       if(ts.isJsxText(node)) { const text=node.text.trim().replace(/\s+/g,' '); if(/[A-Za-z]/.test(text)&&!invariant.has(text)) assert.fail(`Untranslated JSX text in ${fn.name.text}: ${text}`); }
       if(ts.isCallExpression(node)&&node.expression.getText(source)==='copy'&&node.arguments[0]&&ts.isStringLiteral(node.arguments[0])) { const text=node.arguments[0].text; if(/[A-Za-z]/.test(text)&&!invariant.has(text)) assert.ok(marathi[text],`Missing Marathi copy: ${text}`); }
+      if(ts.isJsxAttribute(node)&&node.name.text==='aria-label'&&node.initializer&&ts.isJsxExpression(node.initializer)) {
+        const expression=node.initializer.expression;
+        if(expression&&ts.isTemplateExpression(expression)) {
+          for(const text of [expression.head.text,...expression.templateSpans.map(span=>span.literal.text)]) assert.ok(!/[A-Za-z]/.test(text), `Untranslated aria-label prefix: ${text}`);
+        }
+      }
       ts.forEachChild(node,check);
     };check(fn);
   }

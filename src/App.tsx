@@ -108,9 +108,9 @@ function EmptyState({ icon, title, body, action, onClick }: { icon: React.ReactN
 
 function ProductCard({ product, wishlisted, onWishlist, onAdd }: { product: Product; wishlisted: boolean; onWishlist: () => void; onAdd: () => void }) { const copy = useCopy(); const language = useContext(LocaleContext);
   return <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#eadfdd] bg-white card-lift">
-    <div className="relative"><button onClick={() => go(`/product/${product.id}`)} aria-label={`View ${copy(product.name)}`} className="block w-full"><TextileArt product={product} className="aspect-[.82] w-full" /></button>
+    <div className="relative"><button onClick={() => go(`/product/${product.id}`)} aria-label={`${copy('View')} ${copy(product.name)}`} className="block w-full"><TextileArt product={product} className="aspect-[.82] w-full" /></button>
       {!product.stock && <span className="absolute left-3 top-3 rounded-full bg-[#17110f] px-2.5 py-1.5 text-[10px] font-bold text-white">{copy("Sold out")}</span>}
-      <button onClick={onWishlist} aria-label={`${wishlisted ? 'Remove' : 'Save'} ${copy(product.name)}`} aria-pressed={wishlisted} className={`absolute right-2 top-2 rounded-full bg-white p-2.5 shadow-sm ${wishlisted ? 'text-[#b3111b]' : 'text-[#6a5d5a]'}`}><Heart size={16} fill={wishlisted ? 'currentColor' : 'none'} /></button>
+      <button onClick={onWishlist} aria-label={`${copy(wishlisted ? 'Remove' : 'Save')} ${copy(product.name)}`} aria-pressed={wishlisted} className={`absolute right-2 top-2 rounded-full bg-white p-2.5 shadow-sm ${wishlisted ? 'text-[#b3111b]' : 'text-[#6a5d5a]'}`}><Heart size={16} fill={wishlisted ? 'currentColor' : 'none'} /></button>
     </div>
     <div className="flex flex-1 flex-col p-3 sm:p-4"><p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#1f7a4d]">{copy(product.category)}</p>
       <button onClick={() => go(`/product/${product.id}`)} className="mt-2 min-h-[60px] text-left text-sm font-semibold leading-5 text-[#17110f] hover:text-[#8e0f17] line-clamp-3">{copy(product.name)}</button>
